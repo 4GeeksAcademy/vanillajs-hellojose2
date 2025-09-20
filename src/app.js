@@ -1,11 +1,24 @@
-import "bootstrap";
-import "./style.css";
 
+function randomItem(arr) {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
 
-import "./assets/img/rigo-baby.jpg";
-import "./assets/img/4geeks.ico";
+function generateExcuse() {
+  const who = ["My dog", "My grandma", "The mailman", "A random guy"];
+  const action = ["ate", "burned", "stole", "deleted"];
+  const what = ["my homework", "my project", "my notes", "my report"];
+  const when = ["this morning", "last night", "right before class", "while I was sleeping"];
 
-window.onload = function() {
-  //write your code here
-  console.log("Hello Rigo from the console!");
-};
+  return `${randomItem(who)} ${randomItem(action)} ${randomItem(what)} ${randomItem(when)}.`;
+}
+
+function setNewExcuse() {
+  const excuseElement = document.getElementById("excuse");
+  excuseElement.textContent = generateExcuse();
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  setNewExcuse();
+  document.getElementById("newExcuse").addEventListener("click", setNewExcuse);
+});
+//console.log(generateExcuse());
